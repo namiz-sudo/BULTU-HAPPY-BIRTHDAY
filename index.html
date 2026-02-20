@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #FFD84D, #FFC107);
+    text-align: center;
+    overflow-x: hidden;
+    color: #333;
+}
+
+
+.title {
+    font-family: 'Pacifico', cursive;
+    font-size: 60px;
+    margin-top: 30px;
+    color: white;
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.3);
+}
+
+
+.slideshow {
+    width: 80%;
+    max-width: 600px;
+    margin: 40px auto;
+    position: relative;
+}
+
+.slideshow img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    display: none;
+}
+
+.slideshow img.active {
+    display: block;
+}
+
+
+.letter {
+    background: #fff8dc;
+    padding: 30px;
+    margin: 40px auto;
+    width: 80%;
+    max-width: 700px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #ff9800;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #f57c00;
+    transform: scale(1.1);
+}
+
+
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: red;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="title">Happy Birthday 💛</h1>
+
+<div class="slideshow">
+    <img src="https://media.discordapp.net/attachments/1466864731452211255/1474489504785105101/Screenshot_1429.png?ex=699a08dc&is=6998b75c&hm=c4ae6f1734022271b6d311bedcef1b67d794586b4c3fdc820de484b17282046f&=&format=webp&quality=lossless" class="active">
+    <img src="https://media.discordapp.net/attachments/1466864731452211255/1474490865580769543/image.png?ex=699a0a21&is=6998b8a1&hm=dedd85015293c852a7eef534af1380fc1c24903414ce0f55ed59712d5b4bbee3&=&format=webp&quality=lossless">
+    <img src="https://media.discordapp.net/attachments/1466864731452211255/1474489507503145171/image.png?ex=699a08dd&is=6998b75d&hm=85994662540ac58cf05138367e3f19be9a1c887e53d4ee6155d9ec52bc314f9d&=&format=webp&quality=lossless">
+    <img src="https://media.discordapp.net/attachments/1466864731452211255/1474489506395717653/Screenshot_1414.png?ex=699a08dd&is=6998b75d&hm=9a33044dc264f268add92b6415011fa7e8c496170a338848529d9d08e52a1ebc&=&format=webp&quality=lossless">
+    <img src="https://media.discordapp.net/attachments/1437857277649354752/1462010094647771283/IMG_0194.png?ex=69997581&is=69982401&hm=89798cb3baa15ae90cafbf3f3ed255e0cb136e6234a46bc77bf747577db73efa&=&format=webp&quality=lossless">
+    <img src="https://media.discordapp.net/attachments/1437857277649354752/1465753186018005022/image.png?ex=6999e487&is=69989307&hm=bfe66e6365ab3e8dabb99a430bf410adb7790d193afbc32c0b4bc6e5be6a07f2&=&format=webp&quality=lossless">
+    <img src="https://media.discordapp.net/attachments/1437857277649354752/1464222497862979737/image.png?ex=699998f7&is=69984777&hm=c4d5d928e685cf4092e06ad444eca49c91f92aca7ed3c4027793682aceb89aed&=&format=webp&quality=lossless">
+</div>
+
+<div class="letter">
+    <h2>💌 A Special Message</h2>
+    <p>
+       Happy Birthday, Bulut  🎉💛<br><br>
+
+Today is February 20, and I just want to tell you how much you mean to me, my brother. I love you more than you can imagine. After all this time together, all the memories we’ve shared, and all the support we’ve given each other, we’ve become more than just friends. You’re family to me now.
+
+You’ve always stood by me, and I’m grateful for every moment. You’re a genuinely good man — strong, loyal, kind, and honest. You have a big heart, and you always try to do the right thing. That’s something I truly respect about you.
+
+Never forget to stand up for yourself, because you deserve the best. Keep being the amazing person you are. I’m proud of you and lucky to call you my brother.
+
+Wishing you happiness, success, and everything your heart desires. I’ll always be here for you.
+
+Happy Birthday again, my brother 💛
+    </p>
+</div>
+
+<button onclick="surprise()">Click For Surprise 🎁</button>
+
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="confetti"></canvas>
+
+<script>
+let slides = document.querySelectorAll(".slideshow img");
+let current = 0;
+
+setInterval(() => {
+    slides[current].classList.remove("active");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+}, 3000);
+
+
+function surprise() {
+
+  
+    const message = document.createElement("div");
+    message.innerHTML = "🎉 HAPPY BIRTHDAY!!! 🎉";
+    message.style.position = "fixed";
+    message.style.top = "50%";
+    message.style.left = "50%";
+    message.style.transform = "translate(-50%, -50%) scale(0)";
+    message.style.fontSize = "60px";
+    message.style.fontFamily = "'Pacifico', cursive";
+    message.style.color = "white";
+    message.style.textShadow = "0 0 30px orange";
+    message.style.zIndex = "9999";
+    message.style.transition = "0.6s ease-out";
+    document.body.appendChild(message);
+
+    setTimeout(() => {
+        message.style.transform = "translate(-50%, -50%) scale(1.3)";
+    }, 100);
+
+ 
+    document.body.style.animation = "shake 0.5s";
+    setTimeout(() => {
+        document.body.style.animation = "";
+    }, 500);
+
+  
+    for (let i = 0; i < 300; i++) {
+        createConfetti();
+    }
+
+    
+    const audio = new Audio("celebrate.mp3");
+    audio.play();
+}
+
+
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes shake {
+  0% { transform: translate(0px, 0px); }
+  25% { transform: translate(5px, -5px); }
+  50% { transform: translate(-5px, 5px); }
+  75% { transform: translate(5px, 5px); }
+  100% { transform: translate(0px, 0px); }
+}`;
+document.head.appendChild(style);
+
+
+function createConfetti() {
+    const conf = document.createElement("div");
+    conf.style.position = "fixed";
+    conf.style.width = "8px";
+    conf.style.height = "8px";
+    conf.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+    conf.style.top = "50%";
+    conf.style.left = "50%";
+    conf.style.zIndex = "9999";
+    document.body.appendChild(conf);
+
+    let angle = Math.random() * 2 * Math.PI;
+    let velocity = Math.random() * 600;
+
+    let x = 0;
+    let y = 0;
+
+    function animate() {
+        x += Math.cos(angle) * 10;
+        y += Math.sin(angle) * 10 + 5;
+        conf.style.transform = `translate(${x}px, ${y}px)`;
+        conf.style.opacity -= 0.02;
+
+        if (conf.style.opacity > 0) {
+            requestAnimationFrame(animate);
+        } else {
+            conf.remove();
+        }
+    }
+
+    conf.style.opacity = 1;
+    animate();
+}
+</script>
+
+</body>
+</html>
